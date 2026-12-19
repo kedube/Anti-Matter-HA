@@ -3,7 +3,7 @@
 Detailed per-commit history is in [git log](https://github.com/kedube/Anti-Matter-HA/commits/main).
 This file summarizes the notable changes by theme.
 
-## Unreleased — Ethernet and Z-Wave Long Range connectivity
+## 3.2.2 — Ethernet and Z-Wave Long Range connectivity
 
 - **Ethernet connectivity** ([#2](https://github.com/kedube/Anti-Matter-HA/issues/2)). Wired devices, such as
   Matter-over-Ethernet shades or a hub with a HomeKit code, can now be marked as Ethernet. Protocol and connectivity
