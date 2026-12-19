@@ -3,6 +3,17 @@
 Detailed per-commit history is in [git log](https://github.com/kedube/Anti-Matter-HA/commits/main).
 This file summarizes the notable changes by theme.
 
+## Unreleased — Ethernet and Z-Wave Long Range connectivity
+
+- **Ethernet connectivity** ([#2](https://github.com/kedube/Anti-Matter-HA/issues/2)). Wired devices, such as
+  Matter-over-Ethernet shades or a hub with a HomeKit code, can now be marked as Ethernet. Protocol and connectivity
+  stay separate: Matter plus Ethernet is Matter over Ethernet, just as Matter plus Thread is Matter over Thread.
+- **Z-Wave LR connectivity.** Codes can now be marked as Z-Wave Long Range. When a Z-Wave SmartStart QR is scanned,
+  photographed, typed or pasted in the editor, the radios it lists (Z-Wave, Z-Wave LR) are ticked for you. As with
+  picking a protocol by hand, nothing is ever unticked, and opening a saved code changes nothing.
+- Both appear in the editor, the Connectivity filter, cards, the table and the details view. Existing codes and
+  older exports load with both unticked.
+
 ## 3.2.1
 
 - Update how iphone handles scanning QR coes

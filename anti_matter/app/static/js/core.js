@@ -1701,10 +1701,12 @@
   // =========================================================================
   var CONN = [
     { key: "conn_wifi", label: "code.conn_wifi", icon: "wifi" },
+    { key: "conn_ethernet", label: "code.conn_ethernet", icon: "ethernet-port" },
     { key: "conn_matter", label: "code.conn_matter", icon: "waypoints" },
     { key: "conn_zigbee", label: "code.conn_zigbee", icon: "hexagon" },
     { key: "conn_bluetooth", label: "code.conn_bluetooth", icon: "bluetooth" },
     { key: "conn_zwave", label: "code.conn_zwave", icon: "radio" },
+    { key: "conn_zwave_lr", label: "code.conn_zwave_lr", icon: "radio-tower" },
   ];
   var CONN_EMPTY = "__conn_empty__";
   var FIELDS = { vendor: "device_vendor", product: "device_product", type: "device_type", area: "area" };

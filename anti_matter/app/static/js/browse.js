@@ -25,8 +25,11 @@
   var ZOOM_MIN = 50, ZOOM_MAX = 150, ZOOM_STEP = 10;
   var PROTOS = AM.proto.LIST;
   var NONE = AM.cat.NONE;
-  var CONN_ORDER = ["conn_matter", "conn_wifi", "conn_zigbee", "conn_bluetooth", "conn_zwave"];
-  var CONN_ICON = { conn_wifi: "wifi", conn_matter: "waypoints", conn_zigbee: "hexagon", conn_bluetooth: "bluetooth", conn_zwave: "radio" };
+  var CONN_ORDER = ["conn_matter", "conn_wifi", "conn_ethernet", "conn_zigbee", "conn_bluetooth", "conn_zwave", "conn_zwave_lr"];
+  var CONN_ICON = {
+    conn_wifi: "wifi", conn_ethernet: "ethernet-port", conn_matter: "waypoints", conn_zigbee: "hexagon",
+    conn_bluetooth: "bluetooth", conn_zwave: "radio", conn_zwave_lr: "radio-tower",
+  };
   var FIELDS = AM.filters.FIELDS; // vendor/product/type/area -> code property
   var FILTER_DEFS = [
     { key: "protocol", label: "code.protocol", icon: "orbit" },
@@ -1003,8 +1006,8 @@
         value: AM.filters.CONN_EMPTY, label: t("filter.empty"), empty: true, checked: F.conn.has(AM.filters.CONN_EMPTY),
         count: base.filter(function (c) { return !CONN_ORDER.some(function (k) { return c[k]; }); }).length,
       }];
-      // Filter options follow the canonical order (WiFi, Thread, Zigbee, Bluetooth, Z-Wave) shared
-      // with the editor; CONN_ORDER (Thread first) only orders the compact card facts.
+      // Filter options follow the canonical order (WiFi, Ethernet, Thread, Zigbee, Bluetooth, Z-Wave,
+      // Z-Wave LR) shared with the editor; CONN_ORDER (Thread first) only orders the compact card facts.
       AM.filters.CONN.forEach(function (cn) {
         var k = cn.key;
         var key = "code." + k;

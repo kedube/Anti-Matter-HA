@@ -54,12 +54,14 @@ class MatterCode(BaseModel):
     notes: str = ""
     in_use: bool = False  # device is currently deployed (vs. spare/stock)
     conn_wifi: bool = False
+    conn_ethernet: bool = False
     # The *Thread* connectivity tick (name kept from 1.x/2.x); the protocol is code_type.
     # Never derive it from code_type: a Wi-Fi Matter device is matter + conn_matter=False.
     conn_matter: bool = False
     conn_zigbee: bool = False
     conn_bluetooth: bool = False
     conn_zwave: bool = False
+    conn_zwave_lr: bool = False  # Z-Wave Long Range
     ha_link: HaLink = Field(default_factory=HaLink)
     created_at: str = Field(default_factory=utc_now)
     updated_at: str = Field(default_factory=utc_now)
@@ -176,10 +178,12 @@ class MatterCodeCreate(BaseModel):
     notes: str = ""
     in_use: bool = False
     conn_wifi: bool = False
+    conn_ethernet: bool = False
     conn_matter: bool = False
     conn_zigbee: bool = False
     conn_bluetooth: bool = False
     conn_zwave: bool = False
+    conn_zwave_lr: bool = False
     ha_link: Optional[HaLink] = None
 
 
@@ -202,8 +206,10 @@ class MatterCodeUpdate(BaseModel):
     notes: Optional[str] = None
     in_use: Optional[bool] = None
     conn_wifi: Optional[bool] = None
+    conn_ethernet: Optional[bool] = None
     conn_matter: Optional[bool] = None
     conn_zigbee: Optional[bool] = None
     conn_bluetooth: Optional[bool] = None
     conn_zwave: Optional[bool] = None
+    conn_zwave_lr: Optional[bool] = None
     ha_link: Optional[HaLink] = None

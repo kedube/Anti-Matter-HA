@@ -111,7 +111,7 @@ Only codes of the same protocol are compared.
 **New code** (`N`) opens the editor, and so do the pencil button on a card, **Edit** (`E`) in the details, and
 **Edit details** in the scanner. A live preview of the label and the decoded payload updates as you type.
 
-1. **Protocol:** Matter, HomeKit, Z-Wave, Zigbee, Tuya or Other. When a scan fills the form, the detected protocol is shown above the choices. Picking Z-Wave or Zigbee by hand also ticks that connectivity.
+1. **Protocol:** Matter, HomeKit, Z-Wave, Zigbee, Tuya or Other. When a scan fills the form, the detected protocol is shown above the choices. Picking Z-Wave or Zigbee by hand also ticks that connectivity, and a Z-Wave SmartStart QR ticks the radios it lists (Z-Wave, Z-Wave LR).
 2. **Name** (required).
 3. **Setup code.** The fields depend on the protocol:
    - **Matter:** manual pairing code (11 or 21 digits) and/or QR payload (`MT:…`). The check digit is verified, and the code is compared with the QR.
@@ -121,7 +121,7 @@ Only codes of the same protocol are compared.
    - **Fill from the label:** **Scan** or **Photo** fills these fields in from a label.
 4. **Categories:** tick any number, or create one with **+ New category**.
 5. **Home Assistant device** (optional): search by name or area and pick a device. A **Suggested match** appears when a device name resembles the code's name.
-6. **Device details:** In use, Vendor, Product, Type, Area (with your Home Assistant areas as suggestions), Connectivity (Wi-Fi, Thread, Zigbee, Bluetooth, Z-Wave), Description and Notes. Vendor and product decoded from a Matter or Z-Wave payload fill only empty fields you have not typed in.
+6. **Device details:** In use, Vendor, Product, Type, Area (with your Home Assistant areas as suggestions), Connectivity (Wi-Fi, Ethernet, Thread, Zigbee, Bluetooth, Z-Wave, Z-Wave LR), Description and Notes. Vendor and product decoded from a Matter or Z-Wave payload fill only empty fields you have not typed in.
 
 Save with **Save code** (`Enter`, or `Ctrl`/`⌘`+`Enter` from any field), or with **Save & scan next** to go straight to
 the scanner. **Cancel** or `Esc` closes the editor, and asks first if you changed something. If the code is a
@@ -226,9 +226,10 @@ in `backups/anti_matter_YYYYMMDD_HHMMSS.json`, with the time in UTC.
 Backups and exports contain the vault only; the Trash is not included.
 
 In an exported file, `code_type` is the protocol (`matter`, `homekit`, `zwave` or `other`; Zigbee and Tuya are
-`other` with a `custom_standard`). The `conn_*` fields are the **Connectivity** ticks: `conn_wifi`, `conn_zigbee`,
-`conn_bluetooth`, `conn_zwave`, and `conn_matter`, which is the **Thread** tick (the name is kept from earlier
-versions). So a Wi-Fi Matter device has `"code_type": "matter"` and `"conn_matter": false`.
+`other` with a `custom_standard`). The `conn_*` fields are the **Connectivity** ticks: `conn_wifi`, `conn_ethernet`,
+`conn_zigbee`, `conn_bluetooth`, `conn_zwave`, `conn_zwave_lr` (Z-Wave Long Range), and `conn_matter`, which is the
+**Thread** tick (the name is kept from earlier versions). So a Wi-Fi Matter device has `"code_type": "matter"` and
+`"conn_matter": false`, and a Matter-over-Ethernet device has `"code_type": "matter"` and `"conn_ethernet": true`.
 
 ### Where your files are
 

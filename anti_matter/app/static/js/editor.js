@@ -10,7 +10,8 @@
  * The form is rendered from a model (m) so it survives re-renders (language switch, a
  * scan filling the form) without losing typed input. Rules kept from 2.x (gaps.md):
  * Zigbee/Tuya are presets over code_type "other" + custom_standard and round-trip; a
- * manual protocol change ticks Z-Wave/Zigbee connectivity (never on open, never unticks);
+ * manual protocol change ticks Z-Wave/Zigbee connectivity (never on open, never unticks),
+ * and so does a Z-Wave QR that arrives, for the radios it lists (Z-Wave, Z-Wave LR);
  * decoded vendor/product fill only fields the user has not typed in; the HA device picker
  * is a custom listbox (never a <datalist>) that stores an id only on an exact match;
  * duplicates are never saved (client check, server check, 409), and the form is never
@@ -34,7 +35,7 @@
   function lc(s) { return str(s).toLocaleLowerCase(); }
 
   var PROTOS = ["matter", "homekit", "zwave", "zigbee", "tuya", "other"];
-  var CONN_KEYS = ["conn_wifi", "conn_matter", "conn_zigbee", "conn_bluetooth", "conn_zwave"];
+  var CONN_KEYS = ["conn_wifi", "conn_ethernet", "conn_matter", "conn_zigbee", "conn_bluetooth", "conn_zwave", "conn_zwave_lr"];
   var DEVICE_TYPES = [
     "light", "switch", "plug", "sensor", "binary_sensor", "motion_sensor", "contact_sensor", "climate",
     "thermostat", "lock", "cover", "garage_door", "fan", "camera", "doorbell", "siren", "smoke_detector",
@@ -201,7 +202,7 @@
       if (parsed.homekit_category) m.homekit.category = parsed.homekit_category;
       m.homekit.flag = parsed.homekit_flag != null ? parsed.homekit_flag : 2;
       syncHomekitFromUri();
-    } else if (p === "zwave") { m.zwave.dsk = fmtDsk(manual); m.zwave.qr = str(qr); m.zwave.dskAuto = false; syncZwaveFromQr(); }
+    } else if (p === "zwave") { m.zwave.dsk = fmtDsk(manual); m.zwave.qr = str(qr); m.zwave.dskAuto = false; syncZwaveFromQr(); tickZwaveRadios([]); }
     else {
       if (p === "other" && std) m.other.standard = std;
       m.other.manual = str(manual);
@@ -252,6 +253,24 @@
     if (!z || !z.dsk) return false;
     if (!str(m.zwave.dsk) || m.zwave.dskAuto) { m.zwave.dsk = z.dsk; m.zwave.dskAuto = true; return true; }
     return false;
+  }
+  /** Connectivity keys the SmartStart QR's SupportedProtocols TLV lists (none for a bare DSK). */
+  function zwaveRadios() {
+    var z = K().decodeZwave(m.zwave.qr, "");
+    var sp = z && z.meta && z.meta.supportedProtocols;
+    var out = [];
+    if (sp && sp.zwave) out.push("conn_zwave");
+    if (sp && sp.zwaveLongRange) out.push("conn_zwave_lr");
+    return out;
+  }
+  /** Tick the radios the QR lists that were not already listed by `before` (never unticks,
+   * so a radio unticked by hand stays off while the QR is edited). True when one changed. */
+  function tickZwaveRadios(before) {
+    var changed = false;
+    zwaveRadios().forEach(function (k) {
+      if (before.indexOf(k) < 0 && !m.conn[k]) { m.conn[k] = true; changed = true; }
+    });
+    return changed;
   }
 
   // =========================================================================
@@ -544,8 +563,10 @@
     R.zwQr = input("ed-zw-qr", m.zwave.qr, {
       mono: true, textarea: true, rows: 2, inputmode: "numeric", placeholder: t("code.zwave_qr_placeholder"), describedby: "ed-zw-qr-h",
       onInput: function (v) {
+        var before = zwaveRadios();
         m.zwave.qr = v;
         if (syncZwaveFromQr()) R.zwDsk.value = m.zwave.dsk;
+        if (tickZwaveRadios(before)) { renderConn(); refreshCount(); }
         payloadChanged();
       },
     });
